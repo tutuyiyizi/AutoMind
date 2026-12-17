@@ -1,0 +1,36 @@
+# 密钥与本地环境（严禁提交）
+.env
+.env.local
+.env.*.local
+
+# Python 缓存与构建产物
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+
+# 前端依赖与构建产物
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# 已搁置的 3D 模型大文件（按需单独放置）
+frontend/public/models/car_concept.glb
+
+# SQLite 运行期临时文件
+*.db-wal
+*.db-shm
+*.db-journal
+
+# 系统、编辑器与日志
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

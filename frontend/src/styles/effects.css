@@ -1,0 +1,87 @@
+/* 动画只移动已绘制的背景和光带，不对每张玻璃卡片重复采样。 */
+.am-atmosphere {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.am-landscape, .am-aurora {
+  position: absolute;
+  inset: -2.5%;
+  will-change: transform;
+  transition: transform .45s ease-out;
+}
+.am-landscape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--scene-light), var(--scene-shade), var(--scene-photo) center / cover no-repeat;
+  background-blend-mode: normal, multiply, normal;
+  filter: blur(calc(var(--scene-radius) * .65)) saturate(110%);
+}
+.am-aurora {
+  inset: 0 -4% 16%;
+  transition-duration: .68s;
+}
+.am-aurora canvas {
+  position: absolute;
+  width: 120%;
+  height: 100%;
+  left: -10%;
+  animation: amSkyDrift 19s -6s ease-in-out infinite alternate;
+}
+.am-aurora.is-scrolling canvas {
+  animation-play-state: paused;
+}
+@keyframes amSkyDrift {
+  0%   { transform: translate3d(-6%, -6%, 0); opacity: .36; }
+  48%  { transform: translate3d(0, 4%, 0); opacity: .78; }
+  100% { transform: translate3d(6%, -3%, 0); opacity: .41; }
+}
+
+:where(.am-card, .showroom-hero, .cw-card, .bw-item, .hot-item, .history-item, .sh-stage) {
+  position: relative;
+}
+
+/* 内外两道反光近似玻璃折边，保留分类浮层的溢出空间。 */
+:is(.am-card, .showroom-hero, .cw-card, .sh-stage)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 1px 1px 1px #ffffff36, inset -1px -1px 1px #dcecff20, inset 0 -3px 5px #0513241c;
+}
+
+/* 仅当前卡片有光条。固定大小的窄条平移，不重绘整张卡片。 */
+.am-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 3;
+}
+.am-rim i {
+  position: absolute;
+  width: 292px;
+  height: 2px;
+  left: 0;
+  top: 0;
+  background: linear-gradient(90deg, transparent, var(--am-primary) 34%, #fff, var(--am-primary) 66%, transparent);
+  will-change: transform, opacity;
+}
+.am-rim i:nth-child(2) { top: auto; bottom: 0; }
+.am-rim i:nth-child(n+3) {
+  height: 180px;
+  width: 2px;
+  background: linear-gradient(transparent, var(--am-primary) 35%, #fff, var(--am-primary) 65%, transparent);
+}
+.am-rim i:last-child { left: auto; right: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .am-landscape { transform: none !important; transition: none; will-change: auto; }
+  .am-aurora, .am-rim { display: none; }
+}
