@@ -1,7 +1,7 @@
 # 智驾优选 AutoMind —— 项目交接文档 (HANDOFF)
 
 > **项目路径**：`C:\Users\Lenovo\PycharmProjects\FinRAG\AutoMind`  
-> **最后更新**：2026-12-17 20:49（北京时间）  
+> **最后更新**：2026-12-17 20:56（北京时间）  
 > **维护约定**：**每次对项目进行功能新增、重构、数据扩充、Bug 修复或配置调整后，必须同步更新本 `HANDOFF.md`（含时间、已完成项、下一步、卡点及新踩的坑与底部的变更日志）。**  
 > **运行环境**：Python `C:\Users\Lenovo\miniconda3\envs\llm-agent\python.exe` (3.12) + Node.js / Vite 6 / Vue 3  
 > **访问地址**：前端 `http://127.0.0.1:5173` · 后端 `http://127.0.0.1:8000` · Swagger `http://127.0.0.1:8000/docs`  
@@ -187,4 +187,4 @@
 | 2026-12-17 | 自动任务规划、上下文管理、选车核验、通用复核、自动选模与可选 GLM-5.1 预设。 | 72 项 pytest、Vite 构建、Chrome 五轮模拟服务联调通过。真实模型质量及额度未测。 |
 | 2026-12-17 | 收尾审计与真实在线验收加固（`dialogue-review-v2`）：修复 `decode_plan` 首轮 `select` 误标 `independent` 导致多轮条件丢失的问题；修复独立插问清空前端画像条的问题；加固 `Review.verdict`/`decode_plan` `<think>` 剥离与 JSON 提取；复核调用对 Qwen3-32B 显式关闭 `enable_thinking` 防 30s 超时；新增 `thinking_model` 遇 429/503/403 自动回退主力模型；重启 8000 后端完成 7 场景真实 SiliconFlow 与浏览器端到端验收。 | 78 项 pytest 全部通过（4.97s）；7/7 真实 SiliconFlow 场景通过（含反思重生成与多轮延续/隔离/重置）；Chrome 实测 `/` 与 `/chat` 零报错 |
 | 2026-12-17 | 压缩 5 张风景背景 JPEG 至 1920px 宽（默认 `snowy-range.jpg` 从 `5523×2578 / 2000KB` 降至 `1920×896 / 268KB`，减少约 8.3× 显存占用），保留原有全部风景动效（`LandscapeEffects.vue` 极光漂移、鼠标视差、卡片流光边框与首页 Ken Burns）。 | `npm run build` 0 报错 |
-| 2026-12-17 | 打包发布 GitHub 公开仓库 `tutuyiyizi/AutoMind`：新增 `.gitignore`（严格排除 `.env`、`node_modules`、`dist`、缓存及已搁置的 `car_concept.glb`），补全 `.env.example`（新增 `THINKING_MODEL`、`DEEP_THINKING_ENABLED`、`ADMIN_PASSCODE` 占位项），保留 `data/` 预构建双库与实拍图实现克隆即用。 | 密钥扫描 0 命中、本地初始化提交待推送 |
+| 2026-12-17 | 打包发布 GitHub 公开仓库 `tutuyiyizi/AutoMind`：新增 `.gitignore`（严格排除 `.env`、`node_modules`、`dist`、缓存及已搁置的 `car_concept.glb`），补全 `.env.example`（新增 `THINKING_MODEL`、`DEEP_THINKING_ENABLED`、`ADMIN_PASSCODE` 占位项），保留 `data/` 预构建双库与实拍图实现克隆即用。 | 密钥扫描 0 命中；432 个文件已成功推送至 https://github.com/tutuyiyizi/AutoMind (`main` 分支，PUBLIC) |
